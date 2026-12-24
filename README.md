@@ -50,13 +50,14 @@ npx biome check .
 Interaction is checked by hand, in a served copy:
 
 1. In edit mode, add a clock, then edit and delete it with the keyboard alone; focus must stay on a visible control throughout.
-2. Tap a clock to advance it, long-press to step back; right-click and press-drag-away must not tick.
+2. Tap a clock to advance it, long-press to step back; right-click and press-drag-away must not tick. Two fingers on two clocks tick both.
 3. Tab to a clock: Enter or Space advances it once, even when held; Backspace steps back.
 4. In edit mode, each card's **−** button steps it back and the change is announced.
 5. With a screen reader, a focused clock reads its name, its count, and the hint about stepping back.
 6. Empty segments are clearly outlined in every palette, in a dim room too.
-7. With two tabs open, a tick in one appears in the other.
+7. With two tabs open, a tick in one appears in the other, and keyboard focus stays where it was.
 8. Reload offline (DevTools → Network → Offline): the app still loads.
+9. In a high-contrast (forced colours) theme, the chosen segment count, colour and edit mode stand out.
 
 ## License
 
@@ -79,4 +80,4 @@ Vanilla HTML, CSS, and JavaScript as native ES modules — no build step, no fra
 
 Ticking a clock patches that one card in place rather than re-rendering the grid, so keyboard focus survives and CSS transitions can actually run. Each clock is a real `<button>` inside a real list, described by a shared hint that explains how to step back, with changes announced through a live region.
 
-Uses registered custom properties (`@property`), View Transitions, and `@starting-style` — all Baseline. Animations respect `prefers-reduced-motion`. WCAG AA contrast throughout, checked against the brightest point of the background rather than its average: text at 4.5:1 or more, and clock segments outlined in their palette colour at 3.8:1 or more, so an empty segment stays visible against the card.
+Uses registered custom properties (`@property`), View Transitions, invoker commands, and `@starting-style` — all Baseline. Animations respect `prefers-reduced-motion`. WCAG AA contrast throughout, checked against the brightest point of the background rather than its average: text at 4.5:1 or more, and clock segments outlined in their palette colour at 3.8:1 or more, so an empty segment stays visible against the card.
