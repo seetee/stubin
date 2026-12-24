@@ -23,30 +23,22 @@ function decrement(id) {
   navigator.vibrate?.([20, 40, 20]);
 }
 
-let pressTimer = null;
-let pressActive = false;
+// Long-press timers by pointerId, so two fingers on two clocks don't share one.
+const presses = new Map();
 
-function pointerDown(id, svg) {
-  pressActive = true;
-  pressTimer = setTimeout(() => {
-    if (!pressActive) return;
-    pressActive = false;
+function startPress(pointerId, id, svg) {
+  const timer = setTimeout(() => {
+    presses.delete(pointerId);
     view.flashDecrement(svg);
     decrement(id);
   }, LONG_PRESS_MS);
+  presses.set(pointerId, timer);
 }
 
-function pointerUp(id) {
-  if (!pressActive) return;
-  clearTimeout(pressTimer);
-  pressActive = false;
-  advance(id);
-}
-
-function pointerCancel() {
-  clearTimeout(pressTimer);
-  pressTimer = null;
-  pressActive = false;
+// Returns whether the press was still pending, i.e. had not become a long-press.
+function endPress(pointerId) {
+  clearTimeout(presses.get(pointerId));
+  return presses.delete(pointerId);
 }
 
 // ── Card action buttons ───────────────────────────────────────────────────────
@@ -119,9 +111,13 @@ function readForm(form) {
 
   const segRaw = form.elements.segments.value;
   const custom = document.getElementById('f-custom');
-  const segments = Number.parseInt(segRaw === 'custom' ? custom.value : segRaw, 10);
-  if (!(segments >= model.MIN_SEGMENTS && segments <= model.MAX_SEGMENTS)) {
-    rejectField(custom, `Enter a number from ${model.MIN_SEGMENTS} to ${model.MAX_SEGMENTS}`);
+  const segments = Number(segRaw === 'custom' ? custom.value : segRaw);
+  if (
+    !Number.isInteger(segments) ||
+    segments < model.MIN_SEGMENTS ||
+    segments > model.MAX_SEGMENTS
+  ) {
+    rejectField(custom, `Enter a whole number from ${model.MIN_SEGMENTS} to ${model.MAX_SEGMENTS}`);
     return null;
   }
 
@@ -134,7 +130,10 @@ function handleDialogSubmit(e) {
   const fields = readForm(e.currentTarget);
   if (!fields) return;
 
+  // Close first: everything outside an open modal is inert, so screen readers
+  // would miss the announcement and any save warning. `close` clears editingId.
   const editedId = editingId;
+  document.getElementById('clock-dialog').close();
   if (editedId) {
     model.editClock(editedId, fields);
   } else {
@@ -145,7 +144,6 @@ function handleDialogSubmit(e) {
   // Closing returns focus to the opener; for Edit that button is about to be
   // replaced, so focus its successor once the rebuild lands. The FAB survives.
   const rendered = view.render(model.getClocks());
-  document.getElementById('clock-dialog').close();
   if (editedId) rendered.then(() => view.focusCardControl(editedId, '[data-action="edit"]'));
 }
 
@@ -176,21 +174,18 @@ function initEvents() {
     if (!btn || e.button !== 0) return; // right/middle click must not tick
     btn.setPointerCapture(e.pointerId);
     e.preventDefault(); // no text selection or emulated mouse events during long-press
-    pointerDown(id, btn.querySelector('.clock-svg'));
+    startPress(e.pointerId, id, btn.querySelector('.clock-svg'));
   });
 
   grid.addEventListener('pointerup', e => {
+    const pending = endPress(e.pointerId);
     const [btn, id] = clockAt(e.target);
-    if (!btn) return;
+    if (!btn || !pending) return;
     // Capture routes the release here even off the clock; dragging away cancels.
-    if (document.elementFromPoint(e.clientX, e.clientY)?.closest('.clock-btn') !== btn) {
-      pointerCancel();
-      return;
-    }
-    pointerUp(id);
+    if (document.elementFromPoint(e.clientX, e.clientY)?.closest('.clock-btn') === btn) advance(id);
   });
 
-  grid.addEventListener('pointercancel', pointerCancel);
+  grid.addEventListener('pointercancel', e => endPress(e.pointerId));
 
   // Enter and Space activate the native button, which arrives as a click (below).
   // A held Enter repeats that activation, so repeats are swallowed. Backspace steps back.
@@ -229,6 +224,12 @@ function initEvents() {
     view.applyEditMode(editMode);
   });
 
+  document.getElementById('pause-toggle').addEventListener('click', e => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    model.setPaused(on);
+    view.applyPaused(on);
+  });
+
   document.getElementById('add-btn').addEventListener('click', () => openDialog());
 
   // Picking "Custom" reveals the number field and moves focus to it
@@ -240,10 +241,10 @@ function initEvents() {
   });
 
   document.getElementById('clock-form').addEventListener('submit', handleDialogSubmit);
-  document.getElementById('dialog-cancel').addEventListener('click', () => dialog.close());
 
   // Padding lives on the form, so a click whose target is the dialog itself
-  // landed on the backdrop.
+  // landed on the backdrop. Not closedby="any": Firefox passes backdrop touches
+  // through to the clocks behind (https://bugzil.la/2022750).
   dialog.addEventListener('click', e => {
     if (e.target === dialog) dialog.close();
   });
@@ -258,9 +259,15 @@ function initEvents() {
   // key is null when storage was cleared entirely. renderAll(), not render():
   // a tick elsewhere shouldn't cross-fade this window.
   window.addEventListener('storage', e => {
+    if (e.key === null || e.key === model.PAUSED_KEY) view.applyPaused(model.isPaused());
     if (e.key !== null && e.key !== model.STORAGE_KEY) return;
+    // The rebuild destroys the focused control, so put focus back on its replacement
+    const focused = document.activeElement;
+    const id = focused?.closest('.clock-card')?.dataset.id;
+    const action = focused?.dataset.action;
     model.load();
     view.renderAll(model.getClocks());
+    if (id) view.focusCardControl(id, action ? `[data-action="${action}"]` : '.clock-btn');
   });
 
   document.addEventListener('visibilitychange', () => {
@@ -271,9 +278,11 @@ function initEvents() {
 // ── Init ──────────────────────────────────────────────────────────────────────
 // Module scripts run after the document is parsed, so no DOMContentLoaded wait.
 model.load();
+model.onSave(ok => view.showSaveWarning(!ok));
 view.renderDialogOptions(model.SEGMENT_PRESETS, DEFAULT_SEGMENTS);
 view.renderAll(model.getClocks());
 view.applyEditMode(editMode);
+view.applyPaused(model.isPaused());
 initEvents();
 acquireWakeLock();
 navigator.serviceWorker?.register('sw.js').catch(() => {});

@@ -75,3 +75,20 @@ Not yet verified, so this plan is not done:
    `npx biome check .` on pull requests, plus a test-status badge.
    Open questions: should it block merging, and should it also run on
    pushes to `main`?
+
+## Audit 2026-12-24
+
+Branch `audit-2026-12`: multi-touch, focus, forced-colours, contrast and
+service-worker fixes, plus Biome 2.6.12. Checked in headless Firefox 162
+with axe-core; the manual checklist above is still open.
+
+Decided and built on the same branch:
+
+- Pause button in edit mode for the endless animations (WCAG 2.2.2).
+- Visible warning when `localStorage` refuses a save.
+
+Wait with:
+
+- `closedby="any"` until Firefox fixes https://bugzil.la/2022750.
+- `ariaNotify()` in place of `#sr-status` until screen-reader support is
+  confirmed.

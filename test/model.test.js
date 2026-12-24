@@ -126,3 +126,48 @@ describe('changes', () => {
     assert.equal(model.getClocks().length, 1);
   });
 });
+
+describe('storage', () => {
+  // A stand-in for the browser's localStorage, removed again after each test
+  const useStorage = (t, setItem) => {
+    const data = new Map();
+    globalThis.localStorage = {
+      getItem: k => data.get(k) ?? null,
+      setItem: setItem ?? ((k, v) => data.set(k, String(v))),
+    };
+    t.after(() => {
+      delete globalThis.localStorage;
+      model.onSave(() => {});
+    });
+  };
+
+  test('reports a successful save, and load() reads it back', t => {
+    useStorage(t);
+    const results = [];
+    model.onSave(ok => results.push(ok));
+    const c = model.addClock({ name: 'Alarm', segments: 4, palette: 'iron' });
+    model.load();
+    assert.deepEqual(model.getClocks(), [c]);
+    assert.deepEqual(results, [true]);
+  });
+
+  test('remembers paused animations', t => {
+    useStorage(t);
+    assert.equal(model.isPaused(), false);
+    model.setPaused(true);
+    assert.equal(model.isPaused(), true);
+    model.setPaused(false);
+    assert.equal(model.isPaused(), false);
+  });
+
+  test('reports a refused save and keeps the clock in memory', t => {
+    useStorage(t, () => {
+      throw new Error('QuotaExceededError');
+    });
+    const results = [];
+    model.onSave(ok => results.push(ok));
+    model.addClock({ name: 'Alarm', segments: 4, palette: 'iron' });
+    assert.deepEqual(results, [false]);
+    assert.equal(model.getClocks().length, 1);
+  });
+});

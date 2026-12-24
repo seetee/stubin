@@ -150,7 +150,7 @@ export function updateClock(c) {
 // Resolves once the new grid is in the DOM, so callers can move focus into it.
 export function render(clocks) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !document.startViewTransition) {
+  if (reduced) {
     renderAll(clocks);
     return Promise.resolve();
   }
@@ -169,6 +169,16 @@ export function announce(msg) {
   document.getElementById('sr-status').textContent = msg;
 }
 
+// Stays up until a save succeeds. Set only on change: rewriting the same text
+// would make screen readers repeat the alert on every tick.
+export function showSaveWarning(failed) {
+  const el = document.getElementById('save-warning');
+  const msg = failed
+    ? 'Not saved: the browser refused to store your clocks. Changes will be lost when you close or reload this page.'
+    : '';
+  if (el.textContent !== msg) el.textContent = msg;
+}
+
 // The dim flash that confirms a long-press step back.
 export function flashDecrement(svg) {
   svg.classList.add('dec-flash');
@@ -178,6 +188,11 @@ export function flashDecrement(svg) {
 export function applyEditMode(on) {
   document.body.classList.toggle('edit-mode', on);
   document.getElementById('edit-toggle').setAttribute('aria-pressed', String(on));
+}
+
+export function applyPaused(on) {
+  document.body.classList.toggle('paused', on);
+  document.getElementById('pause-toggle').setAttribute('aria-pressed', String(on));
 }
 
 // The dialog's segment chips and palette swatches, built once from the model's data.

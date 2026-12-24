@@ -1,4 +1,4 @@
-const CACHE = 'progress-clocks-v7';
+const CACHE = 'progress-clocks-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -14,7 +14,9 @@ self.addEventListener('install', e => {
   e.waitUntil(
     caches
       .open(CACHE)
-      .then(c => c.addAll(ASSETS))
+      // Bypass the HTTP cache: GitHub Pages lets files live there for 10 minutes,
+      // which would lock old files into the new version.
+      .then(c => c.addAll(ASSETS.map(url => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting()),
   );
 });
