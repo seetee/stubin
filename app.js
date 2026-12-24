@@ -23,30 +23,22 @@ function decrement(id) {
   navigator.vibrate?.([20, 40, 20]);
 }
 
-let pressTimer = null;
-let pressActive = false;
+// Long-press timers by pointerId, so two fingers on two clocks don't share one.
+const presses = new Map();
 
-function pointerDown(id, svg) {
-  pressActive = true;
-  pressTimer = setTimeout(() => {
-    if (!pressActive) return;
-    pressActive = false;
+function startPress(pointerId, id, svg) {
+  const timer = setTimeout(() => {
+    presses.delete(pointerId);
     view.flashDecrement(svg);
     decrement(id);
   }, LONG_PRESS_MS);
+  presses.set(pointerId, timer);
 }
 
-function pointerUp(id) {
-  if (!pressActive) return;
-  clearTimeout(pressTimer);
-  pressActive = false;
-  advance(id);
-}
-
-function pointerCancel() {
-  clearTimeout(pressTimer);
-  pressTimer = null;
-  pressActive = false;
+// Returns whether the press was still pending, i.e. had not become a long-press.
+function endPress(pointerId) {
+  clearTimeout(presses.get(pointerId));
+  return presses.delete(pointerId);
 }
 
 // ── Card action buttons ───────────────────────────────────────────────────────
@@ -176,21 +168,18 @@ function initEvents() {
     if (!btn || e.button !== 0) return; // right/middle click must not tick
     btn.setPointerCapture(e.pointerId);
     e.preventDefault(); // no text selection or emulated mouse events during long-press
-    pointerDown(id, btn.querySelector('.clock-svg'));
+    startPress(e.pointerId, id, btn.querySelector('.clock-svg'));
   });
 
   grid.addEventListener('pointerup', e => {
+    const pending = endPress(e.pointerId);
     const [btn, id] = clockAt(e.target);
-    if (!btn) return;
+    if (!btn || !pending) return;
     // Capture routes the release here even off the clock; dragging away cancels.
-    if (document.elementFromPoint(e.clientX, e.clientY)?.closest('.clock-btn') !== btn) {
-      pointerCancel();
-      return;
-    }
-    pointerUp(id);
+    if (document.elementFromPoint(e.clientX, e.clientY)?.closest('.clock-btn') === btn) advance(id);
   });
 
-  grid.addEventListener('pointercancel', pointerCancel);
+  grid.addEventListener('pointercancel', e => endPress(e.pointerId));
 
   // Enter and Space activate the native button, which arrives as a click (below).
   // A held Enter repeats that activation, so repeats are swallowed. Backspace steps back.
