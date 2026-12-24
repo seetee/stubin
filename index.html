@@ -178,7 +178,7 @@ body {
 .clock-svg .seg-e { fill: var(--c-empty); }
 
 /* The clock breathes faster the closer it gets. --ratio (0–1) comes from
-   app.js alongside --fill; an empty clock is near-dormant at 7s, a full one
+   view.js alongside --fill; an empty clock is near-dormant at 7s, a full one
    urgent at 1.7s. Every paced animation on a card reads --breath, so nothing
    can drift into a competing tempo. */
 .clock-card { --breath: calc(7s - 5.3s * var(--ratio, 0)); }
@@ -200,7 +200,7 @@ body {
   stroke-width: 2;
   animation: ring-throb var(--breath) ease-in-out infinite;
 }
-/* Always in the DOM so updateClock() only toggles a class — see app.js */
+/* Always in the DOM so updateClock() only toggles a class — see view.js */
 .clock-card:not(.is-complete) .complete-ring { display: none; }
 @keyframes ring-throb {
   0%, 100% { stroke-opacity: 0.4; stroke-width: 1.5; }
@@ -536,6 +536,19 @@ dialog h2 {
 .btn-primary:hover { background: var(--accent-hi); }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* High-contrast themes replace our backgrounds and borders, which is all that
+   marked a selection, and drop the swatches' gradients. */
+@media (forced-colors: active) {
+  .chip input[type="radio"]:checked + span,
+  .palette-option:has(input:checked),
+  .palette-option:has(input:checked) .palette-label,
+  .edit-mode .edit-toggle {
+    background: SelectedItem;
+    color: SelectedItemText;
+  }
+  .palette-swatch, .clock-card::after { forced-color-adjust: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   /* biome-ignore lint/complexity/noImportantStyles: a user's reduced-motion setting must override every animation */
