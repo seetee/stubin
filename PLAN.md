@@ -59,28 +59,21 @@ Merged in PR #3 and live on GitHub Pages (service-worker cache
 service workers on `seetee.github.io` (`jobbar_du_som_du_ska`, `streak`)
 delete only their own caches, so they cannot wipe this app's.
 
-Not yet verified, so this plan is not done:
+The manual checklist (README → Testing) passed on 2026-12-24, so this plan
+is done. Released as **v1.3** the same day.
 
-- [ ] The manual checklist (README → Testing) on desktop and a phone.
-      Never tested: real tap, long-press and drag-away; a real screen
-      reader (NVDA, Orca, TalkBack) reading the hint and activating the
-      clock; an installed copy updating from cache v6.
+## Next
 
-## Next, in order
-
-1. Fix whatever the manual checklist turns up.
-2. Tag **v1.3** with release notes from PRs #1–3. The version badge
-   still shows v1.2.
-3. Plan CI: a GitHub Actions workflow that runs `npm test` and
-   `npx biome check .` on pull requests, plus a test-status badge.
-   Open questions: should it block merging, and should it also run on
-   pushes to `main`?
+Plan CI: a GitHub Actions workflow that runs `npm test` and
+`npx biome check .` on pull requests, plus a test-status badge. Open
+questions: should it block merging, and should it also run on pushes to
+`main`?
 
 ## Audit 2026-12-24
 
 Branch `audit-2026-12`: multi-touch, focus, forced-colours, contrast and
 service-worker fixes, plus Biome 2.6.12. Checked in headless Firefox 162
-with axe-core; the manual checklist above is still open.
+with axe-core, then by hand with the manual checklist. Merged in PR #4.
 
 Decided and built on the same branch:
 
