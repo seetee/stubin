@@ -169,6 +169,16 @@ export function announce(msg) {
   document.getElementById('sr-status').textContent = msg;
 }
 
+// Stays up until a save succeeds. Set only on change: rewriting the same text
+// would make screen readers repeat the alert on every tick.
+export function showSaveWarning(failed) {
+  const el = document.getElementById('save-warning');
+  const msg = failed
+    ? 'Not saved: the browser refused to store your clocks. Changes will be lost when you close or reload this page.'
+    : '';
+  if (el.textContent !== msg) el.textContent = msg;
+}
+
 // The dim flash that confirms a long-press step back.
 export function flashDecrement(svg) {
   svg.classList.add('dec-flash');

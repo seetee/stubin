@@ -79,6 +79,19 @@ body {
   white-space: nowrap;
 }
 
+/* The empty element stays in the page so screen readers watch it; it only gets
+   a box when there is something to say. */
+.save-warning:not(:empty) {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: calc(0.75rem + env(safe-area-inset-top)) 1.25rem 0.75rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-align: center;
+}
+
 .clock-grid {
   list-style: none;
   display: grid;
@@ -561,6 +574,7 @@ dialog h2 {
 
   <main>
     <h1 class="sr-only">Progress Clocks</h1>
+    <p class="save-warning" id="save-warning" role="alert"></p>
     <ul class="clock-grid" id="clock-grid"></ul>
 
     <!-- Read as every clock's description (aria-describedby). hidden keeps it out

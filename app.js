@@ -130,7 +130,10 @@ function handleDialogSubmit(e) {
   const fields = readForm(e.currentTarget);
   if (!fields) return;
 
+  // Close first: everything outside an open modal is inert, so screen readers
+  // would miss the announcement and any save warning. `close` clears editingId.
   const editedId = editingId;
+  document.getElementById('clock-dialog').close();
   if (editedId) {
     model.editClock(editedId, fields);
   } else {
@@ -141,7 +144,6 @@ function handleDialogSubmit(e) {
   // Closing returns focus to the opener; for Edit that button is about to be
   // replaced, so focus its successor once the rebuild lands. The FAB survives.
   const rendered = view.render(model.getClocks());
-  document.getElementById('clock-dialog').close();
   if (editedId) rendered.then(() => view.focusCardControl(editedId, '[data-action="edit"]'));
 }
 
@@ -269,6 +271,7 @@ function initEvents() {
 // ── Init ──────────────────────────────────────────────────────────────────────
 // Module scripts run after the document is parsed, so no DOMContentLoaded wait.
 model.load();
+model.onSave(ok => view.showSaveWarning(!ok));
 view.renderDialogOptions(model.SEGMENT_PRESETS, DEFAULT_SEGMENTS);
 view.renderAll(model.getClocks());
 view.applyEditMode(editMode);

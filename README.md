@@ -23,7 +23,7 @@ Progress clocks are a tool popularised by _Blades in the Dark_: a circle divided
 - **Screen Wake Lock** — the display stays on during sessions
 - **Fully offline** — service worker caches all assets after first load
 - **Installable** — add to home screen on any device
-- All state saved in `localStorage`; no accounts, no server
+- All state saved in `localStorage`; no accounts, no server. If the browser refuses to save, a warning says so
 
 ## Usage
 

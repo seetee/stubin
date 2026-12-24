@@ -72,10 +72,21 @@ export function findClock(id) {
 }
 
 // ── Persistence ───────────────────────────────────────────────────────────────
+let reportSave = () => {};
+
+// fn(ok) runs after every save; ok is false when the browser refused to store it.
+export function onSave(fn) {
+  reportSave = fn;
+}
+
 function save() {
+  let ok = true;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(clocks));
-  } catch {}
+  } catch {
+    ok = false; // storage blocked or full
+  }
+  reportSave(ok);
 }
 
 export function load() {
