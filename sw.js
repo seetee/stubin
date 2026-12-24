@@ -1,4 +1,4 @@
-const CACHE = 'progress-clocks-v7';
+const CACHE = 'progress-clocks-v8';
 const ASSETS = [
   './',
   './index.html',

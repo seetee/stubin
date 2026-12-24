@@ -150,7 +150,7 @@ export function updateClock(c) {
 // Resolves once the new grid is in the DOM, so callers can move focus into it.
 export function render(clocks) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !document.startViewTransition) {
+  if (reduced) {
     renderAll(clocks);
     return Promise.resolve();
   }

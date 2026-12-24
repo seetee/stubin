@@ -233,10 +233,10 @@ function initEvents() {
   });
 
   document.getElementById('clock-form').addEventListener('submit', handleDialogSubmit);
-  document.getElementById('dialog-cancel').addEventListener('click', () => dialog.close());
 
   // Padding lives on the form, so a click whose target is the dialog itself
-  // landed on the backdrop.
+  // landed on the backdrop. Not closedby="any": Firefox passes backdrop touches
+  // through to the clocks behind (https://bugzil.la/2022750).
   dialog.addEventListener('click', e => {
     if (e.target === dialog) dialog.close();
   });
