@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Offline-first PWA of TTRPG progress clocks (Blades in the Dark style). Vanilla HTML/CSS/JS as native ES modules — no build step, no framework, no runtime dependencies. Biome is the one dev dependency (formatter and linter), pinned exactly in `package-lock.json`. Tests use Node's built-in runner and cover `model.js` and the pure helpers in `view.js`; anything touching the DOM is checked by hand. Run both before every commit; `.github/workflows/test.yml` runs them again on pull requests (required to merge) and on pushes to `main`.
+Stubin (Swedish for "fuse"): offline-first PWA of TTRPG progress clocks (Blades in the Dark style). Vanilla HTML/CSS/JS as native ES modules — no build step, no framework, no runtime dependencies. Biome is the one dev dependency (formatter and linter), pinned exactly in `package-lock.json`. Tests use Node's built-in runner and cover `model.js` and the pure helpers in `view.js`; anything touching the DOM is checked by hand. Run both before every commit; `.github/workflows/test.yml` runs them again on pull requests (required to merge) and on pushes to `main`.
 
 ## Running
 
@@ -29,7 +29,7 @@ CSS is inline in `index.html`'s `<style>` block by design — there is no separa
 - **Three render paths, and the distinction matters.** `updateClock(clock)` patches a single card for ticks — never route a tick through a re-render, because replacing the grid destroys the focused element (a keyboard user could then advance only once) and restarts every CSS transition. `render(clocks)` wraps a full rebuild in a View Transition for add/edit/delete, and returns a promise that resolves once the new grid exists — move focus onto the replacement control after it (`focusCardControl()`), since the rebuild destroyed the old one. `renderAll(clocks)` is the raw rebuild, called directly only at start-up and by the cross-window `storage` listener (a tick in another window shouldn't cross-fade this one). All interpolated user text goes through `escHtml()`.
 - **Event delegation** — every listener is attached once to `#clock-grid` (or a fixed `#id`) in `initEvents()`, never to rendered cards, precisely because a rebuild destroys them. `editingId` is cleared in one place, the dialog's `close` event, which every way out (save, cancel, backdrop, Escape) passes through.
 
-State persists as JSON under the `progress-clocks-v1` localStorage key (`STORAGE_KEY`); the paused-animations setting has its own key (`PAUSED_KEY`). `save()` reports success or failure through `onSave()`, which drives the `#save-warning` alert. Any new endless animation must also be stopped by the `.paused` rule in the CSS (WCAG 2.2.2).
+State persists as JSON under the `stubin-clocks-v1` localStorage key (`STORAGE_KEY`); the paused-animations setting has its own key (`PAUSED_KEY`). `save()` reports success or failure through `onSave()`, which drives the `#save-warning` alert. Any new endless animation must also be stopped by the `.paused` rule in the CSS (WCAG 2.2.2).
 
 **Animation tempo is data.** The card carries `--fill` (a percentage, for the underline rule) and `--ratio` (0–1), both produced by `fillVars()` in `view.js` for `renderAll()` and `updateClock()` alike, so they can't drift. CSS derives `--breath` from `--ratio`, and _every paced animation on a card must read `--breath`_ — a hard-coded duration will beat against the others as a clock fills.
 
@@ -41,7 +41,7 @@ The `#sr-status` live region lives **outside** `#clock-grid` by necessity — in
 
 ## Service worker
 
-`sw.js` uses a cache-first strategy for same-origin requests, with `ASSETS` listing the precached files. Bump `CACHE` whenever cached assets change — the `activate` handler deletes older `progress-clocks-` caches, and stale clients otherwise keep serving the old bundle. It must never delete other cache names, because caches are shared with every site on `seetee.github.io`. Any new asset file must be added to `ASSETS`. Note the `CACHE` value and the localStorage key are unrelated namespaces that happen to share a prefix; bumping the latter would wipe users' saved clocks.
+`sw.js` uses a cache-first strategy for same-origin requests, with `ASSETS` listing the precached files. Bump `CACHE` whenever cached assets change — the `activate` handler deletes older `stubin-` caches, and stale clients otherwise keep serving the old bundle. It must never delete other cache names, because caches are shared with every site on `seetee.github.io`. Any new asset file must be added to `ASSETS`. Note the `CACHE` value and the localStorage key are unrelated namespaces that happen to share a prefix; bumping the latter would wipe users' saved clocks.
 
 All paths in `manifest.json`, `sw.js`, and `index.html` are relative (`./`) so the app works when served from a subdirectory such as GitHub Pages. Keep them that way.
 

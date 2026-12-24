@@ -57,8 +57,8 @@ export const SEGMENT_PRESETS = [2, 4, 6, 8, 10, 12, 20];
 export const MIN_SEGMENTS = 2;
 export const MAX_SEGMENTS = 20;
 export const MAX_NAME = 40;
-export const STORAGE_KEY = 'progress-clocks-v1';
-export const PAUSED_KEY = 'progress-clocks-paused';
+export const STORAGE_KEY = 'stubin-clocks-v1';
+export const PAUSED_KEY = 'stubin-paused';
 
 // ── State ─────────────────────────────────────────────────────────────────────
 let clocks = [];

@@ -1,4 +1,4 @@
-const CACHE = 'progress-clocks-v8';
+const CACHE = 'stubin-v1';
 const ASSETS = [
   './',
   './index.html',
@@ -28,9 +28,7 @@ self.addEventListener('activate', e => {
       .keys()
       .then(keys =>
         Promise.all(
-          keys
-            .filter(k => k.startsWith('progress-clocks-') && k !== CACHE)
-            .map(k => caches.delete(k)),
+          keys.filter(k => k.startsWith('stubin-') && k !== CACHE).map(k => caches.delete(k)),
         ),
       )
       .then(() => self.clients.claim()),

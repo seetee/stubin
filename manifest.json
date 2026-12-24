@@ -1,7 +1,7 @@
 {
   "id": "./index.html",
-  "name": "Progress Clocks",
-  "short_name": "Clocks",
+  "name": "Stubin – progress clocks for tabletop RPGs",
+  "short_name": "Stubin",
   "description": "TTRPG progress clocks for Game Masters — works offline",
   "start_url": "./index.html",
   "scope": "./",

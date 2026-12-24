@@ -88,3 +88,18 @@ Wait with:
 - `closedby="any"` until Firefox fixes https://bugzil.la/2022750.
 - `ariaNotify()` in place of `#sr-status` until screen-reader support is
   confirmed.
+
+## Rename to Stubin (v1.4)
+
+- [x] New name in the app, manifest, icons, README, `package.json` and repo.
+- [x] New storage keys and cache name. Clocks saved under the old name are
+      not carried over, and the old address is not redirected: nobody else
+      uses the app yet.
+
+## After the rename, in order
+
+1. Racing clocks: two linked clocks, one against the other. To be planned.
+2. Reorder clocks.
+3. Export and import, as a backup and to move between devices.
+
+Future decoration: a fuse that gets shorter as the clock fills.
