@@ -544,8 +544,9 @@ dialog h2 {
   .palette-option:has(input:checked),
   .palette-option:has(input:checked) .palette-label,
   .edit-mode .edit-toggle {
-    background: SelectedItem;
-    color: SelectedItemText;
+    /* Inverted page colours: SelectedItem's own pair can miss 4.5:1 */
+    background: CanvasText;
+    color: Canvas;
   }
   .palette-swatch, .clock-card::after { forced-color-adjust: none; }
 }
