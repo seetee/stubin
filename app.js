@@ -248,8 +248,13 @@ function initEvents() {
   // a tick elsewhere shouldn't cross-fade this window.
   window.addEventListener('storage', e => {
     if (e.key !== null && e.key !== model.STORAGE_KEY) return;
+    // The rebuild destroys the focused control, so put focus back on its replacement
+    const focused = document.activeElement;
+    const id = focused?.closest('.clock-card')?.dataset.id;
+    const action = focused?.dataset.action;
     model.load();
     view.renderAll(model.getClocks());
+    if (id) view.focusCardControl(id, action ? `[data-action="${action}"]` : '.clock-btn');
   });
 
   document.addEventListener('visibilitychange', () => {
