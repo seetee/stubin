@@ -2,6 +2,7 @@
 
 [![license: AGPL v3](https://img.shields.io/badge/license-AGPL_v3-blue?style=flat-square)](LICENSE)
 [![version](https://img.shields.io/github/v/tag/seetee/ttrpg_progress_clock?style=flat-square&label=version)](https://github.com/seetee/ttrpg_progress_clock/tags)
+[![tests](https://github.com/seetee/ttrpg_progress_clock/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/seetee/ttrpg_progress_clock/actions/workflows/test.yml)
 [![top language](https://img.shields.io/github/languages/top/seetee/ttrpg_progress_clock?style=flat-square)](https://github.com/seetee/ttrpg_progress_clock)
 [![coded with Claude](https://img.shields.io/badge/coded_with-Claude_Code-CC785C?style=flat-square&logo=anthropic)](https://claude.ai/code)
 
@@ -47,6 +48,8 @@ npm install   # once: installs the pinned linter, the only dev dependency
 npm test
 npx biome check .
 ```
+
+GitHub Actions runs the same two checks on every pull request and every push to `main`; a pull request can't be merged until they pass.
 
 Interaction is checked by hand, in a served copy:
 

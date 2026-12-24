@@ -62,12 +62,15 @@ delete only their own caches, so they cannot wipe this app's.
 The manual checklist (README → Testing) passed on 2026-12-24, so this plan
 is done. Released as **v1.3** the same day.
 
-## Next
+## CI
 
-Plan CI: a GitHub Actions workflow that runs `npm test` and
-`npx biome check .` on pull requests, plus a test-status badge. Open
-questions: should it block merging, and should it also run on pushes to
-`main`?
+- [x] `.github/workflows/test.yml` runs `npm test` and `npx biome check .`
+      on pull requests and on pushes to `main`, on the current Node LTS.
+- [x] Test-status badge in the README.
+- [ ] `main` requires the `test` check for pull requests. The admin can
+      still push small changes straight to `main`.
+
+Left out: browser tests, automatic releases, automatic dependency updates.
 
 ## Audit 2026-12-24
 

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Offline-first PWA of TTRPG progress clocks (Blades in the Dark style). Vanilla HTML/CSS/JS as native ES modules — no build step, no framework, no runtime dependencies. Biome is the one dev dependency (formatter and linter), pinned exactly in `package-lock.json`. Tests use Node's built-in runner and cover `model.js` and the pure helpers in `view.js`; anything touching the DOM is checked by hand. Run both before every commit.
+Offline-first PWA of TTRPG progress clocks (Blades in the Dark style). Vanilla HTML/CSS/JS as native ES modules — no build step, no framework, no runtime dependencies. Biome is the one dev dependency (formatter and linter), pinned exactly in `package-lock.json`. Tests use Node's built-in runner and cover `model.js` and the pure helpers in `view.js`; anything touching the DOM is checked by hand. Run both before every commit; `.github/workflows/test.yml` runs them again on pull requests (required to merge) and on pushes to `main`.
 
 ## Running
 
