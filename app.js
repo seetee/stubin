@@ -111,9 +111,13 @@ function readForm(form) {
 
   const segRaw = form.elements.segments.value;
   const custom = document.getElementById('f-custom');
-  const segments = Number.parseInt(segRaw === 'custom' ? custom.value : segRaw, 10);
-  if (!(segments >= model.MIN_SEGMENTS && segments <= model.MAX_SEGMENTS)) {
-    rejectField(custom, `Enter a number from ${model.MIN_SEGMENTS} to ${model.MAX_SEGMENTS}`);
+  const segments = Number(segRaw === 'custom' ? custom.value : segRaw);
+  if (
+    !Number.isInteger(segments) ||
+    segments < model.MIN_SEGMENTS ||
+    segments > model.MAX_SEGMENTS
+  ) {
+    rejectField(custom, `Enter a whole number from ${model.MIN_SEGMENTS} to ${model.MAX_SEGMENTS}`);
     return null;
   }
 
