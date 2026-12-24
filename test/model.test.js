@@ -151,6 +151,15 @@ describe('storage', () => {
     assert.deepEqual(results, [true]);
   });
 
+  test('remembers paused animations', t => {
+    useStorage(t);
+    assert.equal(model.isPaused(), false);
+    model.setPaused(true);
+    assert.equal(model.isPaused(), true);
+    model.setPaused(false);
+    assert.equal(model.isPaused(), false);
+  });
+
   test('reports a refused save and keeps the clock in memory', t => {
     useStorage(t, () => {
       throw new Error('QuotaExceededError');

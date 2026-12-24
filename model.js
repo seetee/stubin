@@ -58,6 +58,7 @@ export const MIN_SEGMENTS = 2;
 export const MAX_SEGMENTS = 20;
 export const MAX_NAME = 40;
 export const STORAGE_KEY = 'progress-clocks-v1';
+export const PAUSED_KEY = 'progress-clocks-paused';
 
 // ── State ─────────────────────────────────────────────────────────────────────
 let clocks = [];
@@ -124,6 +125,22 @@ export function sanitize(raw) {
       },
     ];
   });
+}
+
+// ── Paused animations ─────────────────────────────────────────────────────────
+// Its own key, so the clocks' stored format stays as it is.
+export function isPaused() {
+  try {
+    return localStorage.getItem(PAUSED_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function setPaused(on) {
+  try {
+    localStorage.setItem(PAUSED_KEY, String(on));
+  } catch {} // the pause still works until the page is reloaded
 }
 
 // ── Changes ───────────────────────────────────────────────────────────────────

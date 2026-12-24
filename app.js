@@ -224,6 +224,12 @@ function initEvents() {
     view.applyEditMode(editMode);
   });
 
+  document.getElementById('pause-toggle').addEventListener('click', e => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    model.setPaused(on);
+    view.applyPaused(on);
+  });
+
   document.getElementById('add-btn').addEventListener('click', () => openDialog());
 
   // Picking "Custom" reveals the number field and moves focus to it
@@ -253,6 +259,7 @@ function initEvents() {
   // key is null when storage was cleared entirely. renderAll(), not render():
   // a tick elsewhere shouldn't cross-fade this window.
   window.addEventListener('storage', e => {
+    if (e.key === null || e.key === model.PAUSED_KEY) view.applyPaused(model.isPaused());
     if (e.key !== null && e.key !== model.STORAGE_KEY) return;
     // The rebuild destroys the focused control, so put focus back on its replacement
     const focused = document.activeElement;
@@ -275,6 +282,7 @@ model.onSave(ok => view.showSaveWarning(!ok));
 view.renderDialogOptions(model.SEGMENT_PRESETS, DEFAULT_SEGMENTS);
 view.renderAll(model.getClocks());
 view.applyEditMode(editMode);
+view.applyPaused(model.isPaused());
 initEvents();
 acquireWakeLock();
 navigator.serviceWorker?.register('sw.js').catch(() => {});

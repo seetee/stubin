@@ -190,6 +190,11 @@ export function applyEditMode(on) {
   document.getElementById('edit-toggle').setAttribute('aria-pressed', String(on));
 }
 
+export function applyPaused(on) {
+  document.body.classList.toggle('paused', on);
+  document.getElementById('pause-toggle').setAttribute('aria-pressed', String(on));
+}
+
 // The dialog's segment chips and palette swatches, built once from the model's data.
 export function renderDialogOptions(presets, defaultSegments) {
   document.getElementById('segment-chips').innerHTML = `${presets

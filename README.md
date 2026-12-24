@@ -16,6 +16,7 @@ Progress clocks are a tool popularised by _Blades in the Dark_: a circle divided
 - **Keyboard** — Tab to a clock, then Enter or Space to advance, Backspace to step back
 - **Grid view** — all active clocks visible at a glance
 - **Escalating tempo** — a clock's animation is a function of how full it is. Empty, it sits near-dormant at a 7-second cycle and doesn't flash at all; at the last segment it pulses and sweeps at 1.7 seconds. Dread you can see from across the table without reading the numbers.
+- **Pause animations** — a pause button in edit mode stills every clock, in all open windows, and is remembered
 - **6 colour palettes** in OKLCH — Crimson, Venom and Cypher pulse; Ember and Frost sweep; Iron stays still
 - **Segment presets** matching standard TTRPG dice: d2, d4, d6, d8, d10, d12, d20, or any custom value from 2–20
 - **Hidden config** — a discreet pencil icon (bottom-left) toggles edit mode; players only see clocks
@@ -58,6 +59,7 @@ Interaction is checked by hand, in a served copy:
 7. With two tabs open, a tick in one appears in the other, and keyboard focus stays where it was.
 8. Reload offline (DevTools → Network → Offline): the app still loads.
 9. In a high-contrast (forced colours) theme, the chosen segment count, colour and edit mode stand out.
+10. In edit mode, the pause button stops all movement, also after a reload and in a second tab.
 
 ## License
 
@@ -80,4 +82,4 @@ Vanilla HTML, CSS, and JavaScript as native ES modules — no build step, no fra
 
 Ticking a clock patches that one card in place rather than re-rendering the grid, so keyboard focus survives and CSS transitions can actually run. Each clock is a real `<button>` inside a real list, described by a shared hint that explains how to step back, with changes announced through a live region.
 
-Uses registered custom properties (`@property`), View Transitions, invoker commands, and `@starting-style` — all Baseline. Animations respect `prefers-reduced-motion`. WCAG AA contrast throughout, checked against the brightest point of the background rather than its average: text at 4.5:1 or more, and clock segments outlined in their palette colour at 3.8:1 or more, so an empty segment stays visible against the card.
+Uses registered custom properties (`@property`), View Transitions, invoker commands, and `@starting-style` — all Baseline. Animations respect `prefers-reduced-motion` and can be paused. WCAG AA contrast throughout, checked against the brightest point of the background rather than its average: text at 4.5:1 or more, and clock segments outlined in their palette colour at 3.8:1 or more, so an empty segment stays visible against the card.

@@ -82,12 +82,10 @@ Branch `audit-2026-12`: multi-touch, focus, forced-colours, contrast and
 service-worker fixes, plus Biome 2.6.12. Checked in headless Firefox 162
 with axe-core; the manual checklist above is still open.
 
-Decide:
+Decided and built on the same branch:
 
-- Pause control for the endless clock animations (WCAG 2.2.2, level A).
-  `prefers-reduced-motion` alone is not listed as sufficient, so the
-  README should not claim full AA conformance until this is settled.
-- Tell the user when `localStorage` refuses a save; today it is silent.
+- Pause button in edit mode for the endless animations (WCAG 2.2.2).
+- Visible warning when `localStorage` refuses a save.
 
 Wait with:
 
