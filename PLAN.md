@@ -67,7 +67,7 @@ is done. Released as **v1.3** the same day.
 - [x] `.github/workflows/test.yml` runs `npm test` and `npx biome check .`
       on pull requests and on pushes to `main`, on the current Node LTS.
 - [x] Test-status badge in the README.
-- [ ] `main` requires the `test` check for pull requests. The admin can
+- [x] `main` requires the `test` check for pull requests. The admin can
       still push small changes straight to `main`.
 
 Left out: browser tests, automatic releases, automatic dependency updates.
