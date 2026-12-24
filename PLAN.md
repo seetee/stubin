@@ -98,8 +98,27 @@ Wait with:
 
 ## After the rename, in order
 
-1. Racing clocks: two linked clocks, one against the other. To be planned.
+1. Racing clocks: two linked clocks, one against the other. Being planned,
+   see below.
 2. Reorder clocks.
 3. Export and import, as a backup and to move between devices.
 
 Future decoration: a fuse that gets shorter as the clock fills.
+
+## Racing clocks (planning, not started)
+
+Decided:
+
+- One wide card with both clocks and "vs" between them, stacked on a phone.
+- Each clock keeps its own name, size and colour, and ticks as today.
+- When one fills, it glows; the other fades and stops pulsing but can still
+  be tapped. Stepping the winner back undoes that. If both are full, both
+  glow. "Lost" is worked out from the two clocks, never stored.
+- The faded clock's numbers stay readable, and screen readers hear who won.
+
+Open questions:
+
+- How is a race created: a choice in the Add dialog, or by linking two
+  clocks that already exist?
+- Do reset and delete act on the whole race or on one clock?
+- Can a race be split into two normal clocks again?
