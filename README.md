@@ -1,12 +1,14 @@
-# Progress Clocks
+# Stubin
+
+**Progress clocks for tabletop RPGs.** _Stubin_ is Swedish for a fuse: it burns, and then something happens.
 
 [![license: AGPL v3](https://img.shields.io/badge/license-AGPL_v3-blue?style=flat-square)](LICENSE)
-[![version](https://img.shields.io/github/v/tag/seetee/ttrpg_progress_clock?style=flat-square&label=version)](https://github.com/seetee/ttrpg_progress_clock/tags)
-[![tests](https://github.com/seetee/ttrpg_progress_clock/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/seetee/ttrpg_progress_clock/actions/workflows/test.yml)
-[![top language](https://img.shields.io/github/languages/top/seetee/ttrpg_progress_clock?style=flat-square)](https://github.com/seetee/ttrpg_progress_clock)
+[![version](https://img.shields.io/github/v/tag/seetee/stubin?style=flat-square&label=version)](https://github.com/seetee/stubin/tags)
+[![tests](https://github.com/seetee/stubin/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/seetee/stubin/actions/workflows/test.yml)
+[![top language](https://img.shields.io/github/languages/top/seetee/stubin?style=flat-square)](https://github.com/seetee/stubin)
 [![coded with Claude](https://img.shields.io/badge/coded_with-Claude_Code-CC785C?style=flat-square&logo=anthropic)](https://claude.ai/code)
 
-A minimal, offline-first PWA for Game Masters running tabletop RPG sessions. **Live at [seetee.github.io/ttrpg_progress_clock](https://seetee.github.io/ttrpg_progress_clock/).**
+A minimal, offline-first PWA for Game Masters running tabletop RPG sessions. **Live at [seetee.github.io/stubin](https://seetee.github.io/stubin/).**
 
 Progress clocks are a tool popularised by _Blades in the Dark_: a circle divided into segments that fills up incrementally as a larger event unfolds — an alarm system tripping, a ritual completing, guards closing in. When the clock is full, something happens.
 
